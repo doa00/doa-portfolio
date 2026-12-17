@@ -1,0 +1,1 @@
+(()=>{const panel=document.getElementById('panel'),open=window.openPanel,close=window.closePanel;window.openPanel=function(i){panel.classList.toggle('contact-open',i===3);open(i);if(i===3)panel.querySelector('article').scrollTop=0};window.closePanel=function(){close();panel.classList.remove('contact-open')}})();

@@ -1,0 +1,133 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADLV — Year-End Sale | Motion Preview</title><style>*{box-sizing:border-box}html,body{margin:0;background:#09080e;width:100%;height:100%;overflow:hidden}#ye26{width:100%;height:100%;display:grid;place-items:center}.intro{width:min(100vw,70.75788vh);width:min(100vw,70.75788dvh);aspect-ratio:1055/1491;position:relative;overflow:hidden}.intro>div{height:100%}.yePoster{display:block;width:100%;height:100%;object-fit:contain}.yeLetter{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:1}.intro button{display:none!important}#assetStatus{position:absolute;bottom:12px;left:12px;right:12px;padding:10px;background:#18131e;color:#fff;font:12px/1.5 sans-serif;z-index:8}</style></head><body><main id="ye26"><div class="intro" id="yeStart"><div style="position:relative;width:100%;background:#09080e">
+<img class="yePoster" src="../assets/year-end-main.webp" fetchpriority="high" onerror="document.getElementById('assetStatus').hidden=false" alt="ADLV Year-End Sale 12월 18일 오전 11시부터 12월 31일 오전 11시까지">
+<canvas class="yeLetter" width="1080" height="1920" aria-hidden="true"></canvas>
+<button type="button" aria-label="다시 보기" style="position:absolute;bottom:2%;right:3%;border:0;background:transparent;width:44px;height:44px;padding:10px;color:white;cursor:pointer"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 1px 2px #000b)"><path d="M20.5 10A8.5 8.5 0 1 0 20 15M20.5 4v6h-6"/></svg></button>
+<script>
+(()=>{
+const box=document.currentScript.parentElement,canvas=box.querySelector('canvas'),ctx=canvas.getContext('2d'),button=box.querySelector('button');
+function scene(c,letter,t){
+ const {sin,cos,PI}=Math, clamp=x=>Math.max(0,Math.min(1,x)), progress=(a,b)=>clamp((t-a)/(b-a)), ease=(a,b)=>{let x=progress(a,b);return x*x*(3-2*x)};
+ const poly=(p,fill)=>{c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();if(fill){c.fillStyle=fill;c.fill()}};
+ c.save();
+ c.clearRect(0,0,c.canvas.width,c.canvas.height);
+
+
+
+
+
+
+
+ const dock=ease(7.72,8.88),size=1.02-.762*dock;
+ c.translate(540-395*dock-34*sin(PI*dock),960+615*dock);
+ c.scale(size,size);c.translate(-561,-688);
+ // 봉투 비행과 착지
+ if(t>2.48){
+ let p=progress(2.48,3.94),q=1-Math.pow(1-p,3),open=ease(4.03,5.12),rise=ease(4.8,6.26);
+ c.save();c.translate(561+1100*(1-q)-44*sin(PI*p),708-265*(1-q)-103*sin(PI*p)+200*ease(3.1,4.15)-200*ease(4.1,5.85));
+ c.rotate(-.62*(1-q)+.13*sin(PI*2*p)-.04*sin(PI*rise));
+ let s=.49+.39*q+.045*sin(PI*p);c.scale(s,s);c.translate(-565,-915+207);
+ c.save();c.shadowColor='#080412aa';c.shadowBlur=42;c.shadowOffsetY=26;
+ poly([[116,648],[933,602],[1013,1151],[175,1238]],'#b7a2c9');c.restore();
+ // 접힌 덮개가 위로 회전
+ function lid(){
+ c.save();c.translate(114,647);c.rotate(-.056);let f=Math.cos(open*PI);
+ c.scale(1+.052*sin(open*PI),f*(f>0 ? .68 : 1));let g=c.createLinearGradient(0,0,0,480);g.addColorStop(0,f>0?'#eadbfa':'#c0a9d4');g.addColorStop(1,'#e5d3f9');
+ c.shadowColor='#28173f66';c.shadowBlur=15;c.shadowOffsetY=6;
+ c.beginPath();c.moveTo(0,0);c.lineTo(822,0);c.lineTo(482,464);c.quadraticCurveTo(411,500,351,464);c.closePath();c.fillStyle=g;c.fill();c.restore()
+ }
+ if(open>=.5)lid();
+ c.save();poly([[110,110],[960,110],[960,604],[685,864],[438,886],[114,648]]);c.clip();
+ c.translate(0,405*(1-rise));
+ poly([[154,255],[932,283],[930,900],[141,870]],'#1a191b');
+ poly([[155,255],[932,283],[931,603],[690,824],[369,813],[144,647]]);c.clip();c.drawImage(letter,0,0,1122,1376);c.restore();
+ c.save();poly([[116,652],[162,661],[211,692],[445,884],[672,864],[931,607],[1013,1152],[176,1237]]);c.clip();c.drawImage(letter,0,0,1122,1376);c.restore();
+ if(open<.5)lid();
+ c.restore()
+ }
+ c.restore()
+}
+
+let frame;
+button.hidden=true;
+const letter=new Image();letter.onload=()=>{
+
+
+
+
+
+
+
+
+
+
+ function play(still=false){
+ cancelAnimationFrame(frame);button.hidden=true;
+ let start=performance.now();
+ function tick(now){
+ const t=still?9:Math.max(0,(now-start)/1000);
+ scene(ctx,letter,t+0.85);
+ if(!still){if(t>=10.3){start=now;}frame=requestAnimationFrame(tick);}
+ }
+ tick(start)
+ }
+ button.onclick=()=>play();
+ scene(ctx,letter,0);
+ const begin=()=>play(matchMedia('(prefers-reduced-motion: reduce)').matches);
+ if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){io.disconnect();begin()}},{threshold:0.12});io.observe(box)
+ }else begin()
+};letter.onerror=()=>{document.getElementById("assetStatus").hidden=false;};letter.src='../assets/year-end-letter.webp';
+})();
+</script></div></div><div id="assetStatus" hidden>내장 이미지 로딩 실패: HTML 파일을 다시 열어 주세요.</div></main><script>
+(function(){
+ var root=document.getElementById('ye26');
+ if(!root||root.querySelector('.yeSnow'))return;
+ var motion=matchMedia('(prefers-reduced-motion: reduce)'),layers=[],frame=0,last=0;
+ function random(a,b){return a+Math.random()*(b-a)}
+ function size(l){
+  var w=l.el.clientWidth,h=l.el.clientHeight,d=Math.min(devicePixelRatio||1,2);
+  if(!w||!h)return;
+  l.w=w;l.h=h;l.c.width=w*d;l.c.height=h*d;l.ctx.setTransform(d,0,0,d,0,0);
+  l.flakes=Array.from({length:Math.min(192,Math.ceil(w*h/6500))},function(){
+   var z=Math.random();
+   return {x:random(0,w),y:random(0,h),r:.55+z*z*1.25,v:9+z*16,a:random(.28,.7),phase:random(0,6.28),drift:random(5,19),rate:random(.42,.78)}
+  })
+ }
+ function run(t){
+  frame=0;if(document.hidden||motion.matches)return;
+  if(t-last>=32){
+   var dt=Math.min(.08,(t-last)/1000);last=t;
+   layers.forEach(function(l){
+    if(!l.on||!l.w)return;
+    var g=l.ctx;g.clearRect(0,0,l.w,l.h);g.fillStyle='#fff';
+    l.flakes.forEach(function(f){
+     f.y+=f.v*dt;f.phase+=dt*f.rate;
+     if(f.y>l.h+3){f.y=-3;f.x=random(0,l.w)}
+     g.globalAlpha=f.a*(.84+.16*Math.cos(f.phase));
+     g.beginPath();g.arc(f.x+Math.sin(f.phase)*f.drift,f.y,f.r,0,Math.PI*2);g.fill()
+    })
+   })
+  }
+  if(layers.some(function(l){return l.on}))frame=requestAnimationFrame(run)
+ }
+ function start(){
+  if(frame)cancelAnimationFrame(frame);
+  layers.forEach(function(l){l.c.hidden=motion.matches});
+  if(!motion.matches&&!document.hidden)frame=requestAnimationFrame(run)
+ }
+ var io=window.IntersectionObserver?new IntersectionObserver(function(entries){
+  entries.forEach(function(e){e.target.yeLayer.on=e.isIntersecting});start()
+ }):null;
+ var ro=window.ResizeObserver?new ResizeObserver(function(entries){entries.forEach(function(e){size(e.target.yeLayer)})}):null;
+ root.querySelectorAll('.intro,.paper,.pouch,.heading,.yeLogo').forEach(function(el){
+  var c=document.createElement('canvas');c.className='yeSnow';c.setAttribute('aria-hidden','true');
+  c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3';
+  if(getComputedStyle(el).position==='static')el.style.position='relative';
+  el.appendChild(c);
+  var l=el.yeLayer={el:el,c:c,ctx:c.getContext('2d'),on:!io};
+  layers.push(l);size(l);if(io)io.observe(el);if(ro)ro.observe(el)
+ });
+ if(!ro)window.addEventListener('resize',function(){layers.forEach(size)});
+ document.addEventListener('visibilitychange',start);motion.addListener(start);start()
+})();
+</script></body></html>
